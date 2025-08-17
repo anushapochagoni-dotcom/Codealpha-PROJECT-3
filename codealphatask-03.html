@@ -1,0 +1,571 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Lato', sans-serif;
+    background-color: #7D30FA;
+}
+
+.music-container{
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.music-body{
+    box-shadow: 0 20px 50px #3d11839f;
+    background: #fff;
+    padding: 1.3rem;
+    border-radius: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn{
+    outline: none;
+    border: 0;
+    background: #eee6fc;
+    font-size: 0.9rem;
+    color: #7D30FA;
+    height: 2.188rem;
+    width: 2.188rem;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.top-icons{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.volume{
+    z-index: 5;
+}
+
+.layer{
+    z-index: 4;
+    position: absolute;
+    background:#ffff;
+    border: 2px solid #eee6fc;
+    height: 2.188rem;
+    width: 17.5rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 1.3rem;
+    border-radius: 1.5rem;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+}
+.volume-slider,.progress-bar{
+    position: relative;
+    width: 100%;
+    height: 0.2rem;
+    background: #eee6fc;
+}
+
+.volume-slider{
+    width: 80%;
+}
+
+.volume-slider {
+    right: -15px;;
+}
+
+.volume-slider .bar,.progress-bar .progress-line{
+	display: block;
+	width: 0;
+	height: inherit;
+	background-color: #7D30FA;
+}
+
+.volume-slider .bar{
+    width: 100%;
+}
+
+.volume-slider .volumerange, .progress-bar .progress{
+   width: 100%;
+  -webkit-appearance: none;
+  height: inherit;
+  background: transparent;
+  outline: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.volume-slider .volumerange::-webkit-slider-thumb,  .progress-bar .progress::-webkit-slider-thumb{
+	-webkit-appearance: none;
+	height: 0.7rem;
+    width: 0.7rem;
+	background-color: #7D30FA;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* volume range slider design end */
+
+.layer.hide{
+    visibility: visible;
+}
+
+.music-img{
+    margin-top: 1rem;
+    width: 17.5rem;
+    height: 15rem;
+    overflow: hidden;
+    border-radius: 1.4hrem;
+}
+
+.music-img img{
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+}
+
+.music-info{
+    text-align: center;
+}
+
+.music-info h2{
+    font-size: 1rem;
+    margin-top: 1rem;
+    letter-spacing: 0.02rem;
+    color: rgb(117, 116, 116);
+    color: #7D30FA;
+}
+
+.music-progress{
+    margin-top: 1rem;
+}
+
+.music-progress .progress-bar{
+    background: #ebdfff;
+    height: 0.2rem;
+    width: 100%;
+    margin-bottom: 0.4rem;
+    position: relative;
+}
+
+.progress-bar{
+    cursor: pointer;
+}
+
+.progress{
+    background: #7D30FA;
+    width: 0;
+    height: 100%;
+    position: relative;
+}
+
+.progress::before{
+    content: "";
+    position: absolute;
+    height: 0.7rem;
+    width: 0.7rem;
+    border-radius: 50%;
+    top: 50%;
+    right: -5px;
+    z-index: 2;
+    transform: translateY(-50%);
+    background: inherit;
+    transition: all 0.1s ease;
+}
+
+.duration{
+    display: flex;
+    color: #7D30FA;
+    justify-content: space-between;
+}
+
+.duration span{
+    font-size: 0.7rem;
+}
+
+.music-controls{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prevbtn, .nextbtn, .playpause{
+    border: 0;
+    outline: 0;
+    font-size: 2rem;
+    background: #fff;
+    color: #7D30FA;
+    cursor: pointer;
+}
+
+.prevbtn:hover, .nextbtn:hover{
+    color: #5717be;
+}
+
+
+.playpause{
+    font-size: 1.7rem;
+    /* position: absolute; */
+    background: #7D30FA;
+    height: 4.5rem;
+    width: 4.5rem;
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.fa-play{
+    position: relative; 
+    display: inline-block;
+    left: 0.1rem;
+}
+
+
+
+.main-controls{
+    position: relative;
+    /* border: 1px solid #b88ffa; */
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1.3rem;
+}
+
+.color{
+    color: #fc00b0;
+}
+
+/* music list */
+
+.list-close{
+    background: none;
+    font-size: 1.1rem;
+    color: #ff1b1bf3;
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+}
+
+.songs-list{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    visibility: hidden;
+}
+.showlist{
+    visibility: visible;
+</style>
+}<body>
+    <div class="music-container">
+
+        <div class="music-body">
+            <div class="layer">
+                <div class="volume-slider">
+                <span class="bar"></span>
+                <input type='range' min='0.01' max='1' value='1' step='0.01' class="volumerange"/>
+                </div>
+            </div>
+            <div class="top-icons">
+                <button class="volume btn" id="volume">
+                    <i id="volumeicon" class="fas fa-volume-up"></i>
+                </button>
+                <button class="list btn" id="list">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+            <div class="music-img">
+                <img src="https://images.genius.com/ee202c6f724ffd4cf61bd01a205eeb47.1000x1000x1.jpg" alt="song-images" id="img">
+            </div>
+            <div class="music-info">
+                <h2 id="title">Yıldız Tozu</h2>
+            </div>
+            <audio src="https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/1.mp3" id="audio"></audio>
+            <div class="music-progress">
+                <div class="progress-bar">
+                    <span class="progress-line"></span>
+                    <input type='range' min='0' max='100' value='0' class="progress" id="progress"/>
+                </div>
+                <div class="duration">
+                    <span class="current-time">00:00</span>
+                    <span class="duration-time">00:00</span>
+                </div>
+            </div>
+            <div class="music-controls">
+                <button class="repeat btn" id="repeat">
+                    <i class="fas fa-redo-alt"></i>
+                </button>
+                <div class="main-controls">
+                    <button class="prevbtn" id="prevbtn">
+                        <i class="fas fa-backward"></i>
+                    </button>
+                    <button class="playpause" id="playpause">
+                        <i id="playpause-btn"class="fas fa-play"></i>
+                    </button>
+                    <button class="nextbtn" id="nextbtn">
+                        <i class="fas fa-forward"></i>
+                    </button>
+                </div>
+                <button class="like btn" id="like">
+                    <i id="likeicon" class="far fa-heart"></i>
+                </button>
+            </div>
+            <div class="songs-list" id="songs-list">
+                <button class="list-close btn" id="listclose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+<script>
+    const img = document.querySelector("#img");
+const playPause = document.querySelector("#playpause");
+const playPauseBtn = document.querySelector("#playpause-btn");
+const audio = document.querySelector("#audio");
+const title = document.querySelector("#title");
+const prevBtn = document.querySelector("#prevbtn");
+const nextBtn = document.querySelector("#nextbtn");
+const progress = document.querySelector("#progress");
+const progressBar = document.querySelector(".progress-bar");
+const currTime = document.querySelector(".current-time");
+const totalDuration = document.querySelector(".duration-time");
+const volume = document.querySelector("#volume");
+const layer = document.querySelector(".layer");
+const volBar = document.querySelector(".bar");
+const progressLine = document.querySelector(".progress-line");
+const volumeRange = document.querySelector(".volumerange");
+const repeatBtn = document.querySelector("#repeat");
+const likeBtn = document.querySelector("#like");
+const likeIcon = document.querySelector("#likeicon");
+const songListBtn = document.querySelector("#list");
+const songList = document.querySelector("#songs-list");
+const listCloseBtn = document.querySelector("#listclose");
+// songs array
+
+const songs = [
+  {
+    path: 'https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/1.mp3',
+    displayName: 'Yıldız Tozu',
+    artist: 'Ozbi',
+    cover: "https://images.genius.com/ee202c6f724ffd4cf61bd01a205eeb47.1000x1000x1.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/2.mp3',
+    displayName: 'You\'re Somebody Else',
+    artist: 'flora cash',
+    cover: "https://pbs.twimg.com/media/D2NZH-2U4AAL9Xs.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/3.mp3',
+    displayName: 'Powerless',
+    artist: 'Linkin Park',
+    cover: "https://images.genius.com/c5a58cdaab9f3199214f0e3c26abbd0e.1000x1000x1.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/4.mp3',
+    displayName: 'Seni Dert Etmeler',
+    artist: 'Madrigal',
+    cover: "https://www.radyomega.fm/wp-content/uploads/2020/04/MADRIGAL-600.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/ustabasiibrahim/music-player/master/assets/music/5.mp3',
+    displayName: 'Ederlezi',
+    artist: 'Solomun',
+    cover: "https://m.media-amazon.com/images/I/616t0841uvL._SS500_.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/saranshbhardwaj1999/audio/main/Justin_Bieber_Anyone.mp3',
+    displayName: 'Anyone',
+    artist: 'Justin Bieber',
+    cover: "http://universalmusic.at/website2016/wp-content/uploads/2021/01/jb_anyone-single-cover_hr-1024x1024.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/saranshbhardwaj1999/audio/main/Justin_Bieber_Hold_On.mp3',
+    displayName: 'Hold On',
+    artist: 'Justin Bieber',
+    cover: "https://www.36vibes.com.ng/wp-content/uploads/2021/03/Justin-bieber-hold-on.jpg",
+  },
+  {
+    path: 'https://raw.githubusercontent.com/saranshbhardwaj1999/audio/main/Jon_Bellion_All_Time_Low.mp3',
+    displayName: 'All Time Low',
+    artist: 'Jon Bellion',
+    cover: "https://www.teahub.io/photos/full/251-2512846_all-time-low-jon-bellion-album-art.jpg",
+  },
+];
+
+// deafult song index 
+
+let songIndex = 2;
+
+// song default state
+
+let isPlaying = false;
+
+// song pause function
+
+function playSong(){
+  isPlaying = true;
+  playPauseBtn.classList.replace("fa-play","fa-pause");
+  audio.play();
+}
+
+// song play function
+
+function pauseSong(){
+  isPlaying = false;
+  playPauseBtn.classList.replace("fa-pause","fa-play");
+  audio.pause();
+}
+
+// loading songs
+
+function loadSong(song){
+    img.src = song.cover;
+    title.textContent = song.displayName;
+    audio.src = song.path;
+};
+
+// previous song 
+
+function prevSong(){
+  songIndex--;
+  if(songIndex < 0){
+    songIndex = songs.length - 1;
+  }
+  loadSong(songs[songIndex]);
+  playSong();
+}
+
+// next song
+
+function nextSong(){
+  songIndex++;
+  if(songIndex > songs.length-1){
+    songIndex = 0;
+  }
+  loadSong(songs[songIndex]);
+  playSong();
+}
+
+// progress bar function
+console.log(audio.duration);
+
+function updateProgress(e){
+  if (isPlaying) {
+    const { duration, currentTime } = e.target;
+    // Update progress bar width
+    const progressPercent = (currentTime / duration) * 100;
+    progress.value = progressPercent;
+    progressLine.style.width = `${progressPercent}%`;
+    if(progressPercent==100){
+      return nextSong();
+    }
+    // Calculate display for duration
+    const durationMinutes = Math.floor(duration / 60);
+    let durationSeconds = Math.floor(duration % 60);
+    if (durationSeconds < 10) {
+      durationSeconds = `0${durationSeconds}`;
+    }
+    // Delay switching duration Element to avoid NaN
+    if (durationSeconds) {
+      totalDuration.textContent = `${durationMinutes}:${durationSeconds}`;
+    }
+    // Calculate display for currentTime
+    let currentMinutes = Math.floor(currentTime / 60);
+    let currentSeconds = Math.floor(currentTime % 60);
+    if (currentSeconds < 10) {
+      currentSeconds = `0${currentSeconds}`;
+    }
+    currTime.textContent = `${currentMinutes}:${currentSeconds}`;
+  }
+}
+
+function progressSlide(e){
+  const { value } = e.target;
+  const progressTime = Math.ceil((audio.duration / 100) * value);
+  audio.currentTime = progressTime;
+  console.log(progressTime);
+    if(!isPlaying) {
+      progressLine.style.width = `${value}%`;    
+   }
+}
+
+function volumeBar(){
+  layer.classList.toggle('hide');
+  setTimeout(()=>{
+    if(layer.classList.contains("hide")){
+      layer.classList.remove("hide");
+    }
+  }, 5000);
+}
+
+function setVolume(){
+  audio.volume = volumeRange.value;
+  const barWidth = (volumeRange.value/1)*100;
+  volBar.style.width = `${barWidth}%`;
+}
+
+function repeat(){
+  repeatBtn.classList.toggle('color');
+  const repeatBtnState = repeatBtn.classList.contains("color");
+  if(repeatBtnState){
+    audio.loop = true;
+    loadSong();
+  }else{
+    audio.loop = false;
+    loadSong();
+  }
+  
+}
+
+// function like(){
+//   likeBtn.classList.toggle('color');
+//   if(likeBtn.classList.contains("color")){
+//   likeIcon.classList.replace("far","fas");
+// }else{
+//   likeIcon.classList.replace("fas","far");
+// }}
+
+function like() {
+  if (likeBtn.classList.toggle('color')) {
+    likeIcon.classList.replace('far', 'fas');
+  } else {
+    likeIcon.classList.replace('fas', 'far');
+  }
+}
+
+function musicList(){
+  songList.classList.toggle("showlist");
+  listCloseBtn.addEventListener("click",()=>{
+    songList.classList.remove("showlist");
+  })
+}
+
+
+playPause.addEventListener("click", () => (isPlaying ? pauseSong() : playSong())); 
+prevBtn.addEventListener("click",prevSong);
+nextBtn.addEventListener("click",nextSong);
+audio.addEventListener("timeupdate", updateProgress);
+progress.addEventListener("input", progressSlide);
+volume.addEventListener("click", volumeBar);
+volumeRange.addEventListener("input",setVolume);
+repeatBtn.addEventListener("click", repeat);
+likeBtn.addEventListener("click", like);
+songListBtn.addEventListener("click",musicList);
+</script>
+    
